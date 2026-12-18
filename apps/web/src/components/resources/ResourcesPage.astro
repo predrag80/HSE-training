@@ -50,6 +50,8 @@ const actionLabel = (type: ResourceType, isDownload: boolean) => {
 						<article class:list={['resource-card', { 'resource-card--featured': resource.featured }]} data-resource-card data-resource-type={resource.type}>
 							{resource.image ? (
 								<div class="resource-card__image"><img src={resource.image.url} alt={resource.image.alt} width={resource.image.width} height={resource.image.height} loading="lazy" /></div>
+							) : resource.type === 'document' ? (
+								<div class="resource-card__image"><img src="/images/resource-document-placeholder.svg" alt="" width="960" height="480" loading="lazy" /></div>
 							) : (
 								<div class="resource-card__icon" aria-hidden="true">
 									{resource.type === 'video' ? '▶' : resource.type === 'link' ? '↗' : '↓'}
